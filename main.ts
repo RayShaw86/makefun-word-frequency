@@ -10,6 +10,8 @@ function solve(buf) {
   // latin1 keeps a 1:1 byte-to-code-unit mapping, so slices are exact words.
   const s = buf.toString('latin1');
   const n = s.length;
+  // Map (not a plain object) so words like "constructor" cannot collide
+  // with Object.prototype keys and corrupt the counts.
   const counts = new Map();
   let i = 0;
   while (i < n) {
